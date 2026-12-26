@@ -1,9 +1,14 @@
 {
  "notes": [
-  "Live production site, signed out at 360 pixels wide: 9 of 9 feature claims F1 to F9 passed. No console errors were seen.",
-  "Production live AI test (openai/gpt-oss-120b): 12 of 12 evaluation messages passed, and a separate E1 read passed. Three AI calls in total.",
-  "Offline AI evaluation (rules parser, AI off): 12 of 12 passed. Unit tests: 44 passed.",
-  "Not tested in the browser: every role and permission combination through the UI; role checks are covered by unit tests, and a coordinator was refused by /api/admin/authorize on production. The full live test button and Run audit button were not clicked in a browser; their server checks were run directly.",
-  "Not verified: Groq processing location and retention; payer connections 270/271, 278 and fax are simulated; legal dates need local legal review."
+  "Production, signed out, 360 pixels wide, AI calls blocked so the fallback answers: F1 to F9 passed 9 of 9 on this version.",
+  "The whole browser suite (F1 to F9, user journey, admin journey, pasted notes, Run audit, all 20 routes) passed 33 of 33 on a local production build of this version. No page was wider than 360 pixels and no button was under 44 pixels.",
+  "Production, same conditions: the user journey, admin journey, pasted notes and Run audit passed on this version.",
+  "Production routes: 20 of 20 passed the 360 pixel browser check. Heavy test traffic made the host unreachable from the test computer at times; those checks were run again more slowly.",
+  "Live AI on production: 12 of 12 messages passed. The first six used openai/gpt-oss-120b. The last six used the backup, openai/gpt-oss-20b, after a rate limit.",
+  "Live AI also read the messages about Walter, Omar and Rosa on production. When the rate limit stopped both models, the Offline AI answered and was labelled.",
+  "Offline AI evaluation: 12 of 12. Unit tests: 48 passed.",
+  "One console message is expected: Run audit asks the server for an administrator action as a coordinator, and the browser logs the 403 refusal.",
+  "Not tested: screen readers, browsers other than Chrome, a physical phone, and a session longer than 12 hours.",
+  "Not verified: Groq processing location and retention. Payer connections 270/271, 278 and fax are simulated. Legal dates need local legal review."
  ]
 }

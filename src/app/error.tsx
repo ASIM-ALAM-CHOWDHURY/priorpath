@@ -1,0 +1,2 @@
+"use client";
+export default function E({ reset }: { reset: () => void }) { return <main className="mx-auto max-w-xl px-4 py-16"><h1>This screen stopped working</h1><p className="mt-2">Your sample data is still saved in this browser. Try again, or go to the home page.</p><div className="mt-4 flex gap-2"><button className="btn pri" onClick={reset}>Try again</button><a className="btn" href="/">Home</a></div></main>; }

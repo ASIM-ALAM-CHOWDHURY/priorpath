@@ -1,0 +1,9 @@
+{
+ "notes": [
+  "Live production site, signed out at 360 pixels wide: 9 of 9 feature claims F1 to F9 passed. No console errors were seen.",
+  "Production live AI test (openai/gpt-oss-120b): 12 of 12 evaluation messages passed, and a separate E1 read passed. Three AI calls in total.",
+  "Offline AI evaluation (rules parser, AI off): 12 of 12 passed. Unit tests: 44 passed.",
+  "Not tested in the browser: every role and permission combination through the UI; role checks are covered by unit tests, and a coordinator was refused by /api/admin/authorize on production. The full live test button and Run audit button were not clicked in a browser; their server checks were run directly.",
+  "Not verified: Groq processing location and retention; payer connections 270/271, 278 and fax are simulated; legal dates need local legal review."
+ ]
+}

@@ -1,0 +1,3 @@
+import { Demo } from "@/components/demo";
+export const metadata = { title: "Try as administrator" };
+export default function P() { return <Demo as="administrator" href="/admin" name="Angela Torres" lead="Practice manager at Bayou Spine & Joint. Your session has started." can={["Change policy limits and decision clocks, as new versions", "Switch AI, letter drafts and escalation on or off", "Cover for Maria: read, approve and send"]} steps={["Change therapy from 6 to 10 weeks. This creates KB-2 version 2.", "Read Walter's order in the Inbox: C1 is not met and the risk is 50.", "Turn AI off, then find every change at Audit."]} />; }

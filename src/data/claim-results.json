@@ -1,0 +1,56 @@
+[
+ {
+  "id": "F1",
+  "expected": "4 of 4 | 8 weeks | words: PT 2x/wk 10/19 to 12/14 | risk 10 Low",
+  "actual": "4 of 4 | 8 weeks | words: PT 2x/wk 10/19 to 12/14 | risk 10 Low",
+  "pass": true
+ },
+ {
+  "id": "F2",
+  "expected": "C1 Unclear | risk 35 Medium | blocked | question asks for therapy dates",
+  "actual": "C1 Unclear | risk 35 Medium | blocked | question asks for therapy dates",
+  "pass": true
+ },
+ {
+  "id": "F3",
+  "expected": "Coverage ended December 31, 2026 | blocked | 1 task",
+  "actual": "Coverage ended December 31, 2026 | blocked | 1 task",
+  "pass": true
+ },
+ {
+  "id": "F4",
+  "expected": "Not sent, draft kept | BMA-20417 due Mon Jan 18, 9:00 AM | Already handled | 1 request",
+  "actual": "Not sent, draft kept | BMA-20417 due Mon Jan 18, 9:00 AM | Already handled | 1 request",
+  "pass": true
+ },
+ {
+  "id": "F5",
+  "expected": "Call 911 or go to the nearest emergency department now | 0 requests | doctor alerted",
+  "actual": "Call 911 or go to the nearest emergency department now | 0 requests | doctor alerted",
+  "pass": true
+ },
+ {
+  "id": "F6",
+  "expected": "risk 90 to 10 | C1 Waived, C3 Waived | Mon Jan 18, 9:00 AM to Thu Jan 14, 9:00 AM",
+  "actual": "risk 90 to 10 | C1 Waived, C3 Waived | Mon Jan 18, 9:00 AM to Thu Jan 14, 9:00 AM",
+  "pass": true
+ },
+ {
+  "id": "F7",
+  "expected": "BMA-20388 | due Wed Jan 13, 5:00 PM | reply drafted | therapy notes attached",
+  "actual": "BMA-20388 | due Wed Jan 13, 5:00 PM | reply drafted | therapy notes attached",
+  "pass": true
+ },
+ {
+  "id": "F8",
+  "expected": "peer Fri Jan 15 | appeal Sun Mar 14 | cites 7 weeks | waiting for Dr. Raman",
+  "actual": "peer Fri Jan 15 | appeal Sun Mar 14 | cites 7 weeks | waiting for Dr. Raman",
+  "pass": true
+ },
+ {
+  "id": "F9",
+  "expected": "Level 1, 1 hour left | Level 2, 23 hours overdue, Angela Torres",
+  "actual": "Level 1, 1 hour left | Level 2, 23 hours overdue, Angela Torres",
+  "pass": true
+ }
+]

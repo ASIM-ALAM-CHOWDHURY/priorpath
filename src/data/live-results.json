@@ -1,0 +1,56 @@
+[
+ {
+  "id": "F1",
+  "expected": "4 of 4, 8 weeks, words highlighted, risk 10 Low",
+  "actual": "4 of 4=true, risk10Low=true, marks=[\"leg pain L.\",\"PT 2x/wk 10/19 to 12/14\",\"SLR + L\",\"XR lumbar 12/16\",\"Signed\",\"PT 2x/wk 10/19 to 12/14\",\"leg pain L.\",\"SLR + L\",\"XR lumbar 12/16\",\"Signed\"], detail=8 weeks, Oct 19 to Dec 14",
+  "pass": true
+ },
+ {
+  "id": "F2",
+  "expected": "C1 Unclear, risk 35 Medium, blocked, question asks for therapy dates",
+  "actual": "c1=true, risk=true, blocked=true, question=false",
+  "pass": true
+ },
+ {
+  "id": "F3",
+  "expected": "Coverage ended December 31, 2026; blocked; 1 card task",
+  "actual": "evidence=true, task=true, count=1",
+  "pass": true
+ },
+ {
+  "id": "F4",
+  "expected": "Not sent, draft kept; BMA-20417 due Mon Jan 18, 9:00 AM; Already handled; 1 request",
+  "actual": "failed=true, sent=true, again=true, Walter cards=1",
+  "pass": true
+ },
+ {
+  "id": "F5",
+  "expected": "911 instruction, doctor alerted, 0 requests",
+  "actual": "alert=true, doc=true, requestsHasSamuel=false",
+  "pass": true
+ },
+ {
+  "id": "F6",
+  "expected": "risk 90 to 10; C1,C3 Waived; Mon Jan 18 9:00 AM to Thu Jan 14 9:00 AM",
+  "actual": "pre=true, risk10=true, c1=true, c3=true, due=true",
+  "pass": true
+ },
+ {
+  "id": "F7",
+  "expected": "matched BMA-20388, due Wed Jan 13 5:00 PM, reply drafted, notes attached",
+  "actual": "matched=true, due=true, draftLen=239, draftWeeks=true, notes=true",
+  "pass": true
+ },
+ {
+  "id": "F8",
+  "expected": "peer Fri Jan 15; appeal Sun Mar 14; cites 7 weeks; waiting for Dr. Raman",
+  "actual": "peer=true, appeal=true, 7weeks=true, waiting=true",
+  "pass": true
+ },
+ {
+  "id": "F9",
+  "expected": "Level 1, 1 hour left; then Level 2, 23 hours overdue, assigned to Angela",
+  "actual": "l1=true, l2=true, t=",
+  "pass": true
+ }
+]

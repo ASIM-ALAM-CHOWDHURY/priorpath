@@ -35,7 +35,7 @@ export function withSafety(f: Facts, text: string): Facts {
 export type Assessment = { outcome: string; intent: Facts["intent"]; criteria: Criterion[] | null; risk: number | null; level: string | null; complete: boolean; reason: string; draft: string; kb_ids: string[]; suggestExpedited: boolean; notRequired: boolean; peer_by?: string; appeal_by?: string; respond_at?: number };
 type Ctx = { record?: Request; patient?: string; reference?: string; docs?: Doc[]; inNetwork?: boolean; expedited?: boolean; kind: Message["kind"] };
 
-const usable = (d: string, need: string[] = []) => d.length > 20 && !/\d/.test(d.replace(/\{[^}]*\}/g, "")) && d.split(/\s+/).length < 120 && need.every((n) => d.includes(`{${n}}`)) && /\b(attach|enclos)/i.test(d) && !/dear \{|\[|please (provide|send)\b/i.test(d);
+const usable = (d: string, need: string[] = [], intent = "") => (intent !== "payer_denial" || /\bappeal/i.test(d)) && d.length > 20 && !/\d/.test(d.replace(/\{[^}]*\}/g, "")) && d.split(/\s+/).length < 120 && need.every((n) => d.includes(`{${n}}`)) && /\b(attach|enclos)/i.test(d) && !/dear \{|\[|please (provide|send)\b/i.test(d);
 export { usable as usableDraft };
 export function fill(t: string, v: Partial<Record<string, string>>) { return t.replace(/\{(\w+)\}/g, (_, k) => v[k] ?? "[not on file]"); }
 
@@ -64,7 +64,7 @@ export function assess(s: State, f: Facts, ctx: Ctx, aiDraft = true): Assessment
   const pt = ctx.docs?.find((d) => d.kind === "therapy_notes");
   const base: Assessment = { outcome: "", intent: f.intent, criteria: null, risk: null, level: null, complete: false, reason: "", draft: "", kb_ids, suggestExpedited: false, notRequired: false };
   const vals = (deadline?: string) => ({ patient, reference: ctx.reference ?? "[no reference]", weeks: docWeeks(pt)?.toString(), dates: pt?.from_date && pt.to_date ? `${fmtLong(pt.from_date)} to ${fmtLong(pt.to_date)}` : undefined, deadline });
-  const write = (tpl: string, need: string[], deadline?: string) => (s.settings.switches.letters ? fill(aiDraft && usable(f.draft, need) ? f.draft : tpl, vals(deadline)) : "");
+  const write = (tpl: string, need: string[], deadline?: string) => (s.settings.switches.letters ? fill(aiDraft && usable(f.draft, need, f.intent) ? f.draft : tpl, vals(deadline)) : "");
   switch (f.intent) {
     case "emergency": return { ...base, kb_ids: [`KB-4 v${latestKb(s, "KB-4").version}`], outcome: "Emergency", reason: `${EMERGENCY_TEXT}. Emergency care needs no authorization.` };
     case "new_request": {

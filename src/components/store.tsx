@@ -52,7 +52,7 @@ export function Provider({ children }: { children: ReactNode }) {
   }, [save]);
   const read: Ctx["read"] = useCallback(async (id, as) => {
     setBusy(id);
-    try { const { m, docs, patient_id } = contextFor(cur.current, id); const a = await ask(m.text, m.kind, [nameOf(cur.current, patient_id)], docs.map((d) => d.text)); save(applyRead(cur.current, as ?? role, id, a.facts, a.mode, a.mode === "Live AI")); } catch (e) { fail(e); } finally { setBusy(null); }
+    try { const { m, docs, patient_id } = contextFor(cur.current, id); const a = await ask(m.text, m.kind, [nameOf(cur.current, patient_id)], docs.map((d) => `${d.kind.replace("_", " ")} on file`)); save(applyRead(cur.current, as ?? role, id, a.facts, a.mode, a.mode === "Live AI")); } catch (e) { fail(e); } finally { setBusy(null); }
   }, [ask, role, save, fail]);
   const v = useMemo(() => ({ ready, s, role, loadError, toast, busy, openId, act, actAdmin, setRole, reset, read, ask, say, replace: save, setOpen }), [ready, s, role, loadError, toast, busy, openId, act, actAdmin, setRole, reset, read, ask, say, save]);
   return <C.Provider value={v}>{children}</C.Provider>;

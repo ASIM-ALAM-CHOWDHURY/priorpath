@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { writeFileSync } from "node:fs";
 import { CLAIMS, runClaims } from "@/lib/claims";
-import { EVALS, assess, recordFor, offlineEval, offlineRead, outputProblems, withSafety } from "@/lib/agent";
+import { EVALS, assess, recordFor, usableDraft, offlineEval, offlineRead, outputProblems, withSafety } from "@/lib/agent";
 import { DEMO_NOW, addBusinessDays, addDays, fmtD, fmtDT, houston } from "@/lib/clock";
 import { criteria, denialDates, dueAt, metrics, policy, risk } from "@/lib/rules";
 import { PERMS, Refused, can, changePolicy, doneTask, freshState, moveClock, readOffline, recordApproval, receiveAgain, remember, sendAppeal, sendReply, setSwitch, signAddendum, signAppeal, submit, supportExpedited, useNote, write } from "@/lib/actions";
@@ -57,6 +57,7 @@ describe("edge cases", () => {
   it("AI dates must be written in the message", () => { const t = EVALS[0].text, f = parse(t); expect(outputProblems(f, t)).toEqual([]); expect(outputProblems({ ...f, start: "2026-09-01" }, t)).toContain("start is not a date in the message"); for (const e of EVALS) expect(outputProblems(parse(e.text), e.text)).toEqual([]); });
   it("leg pain and signature need evidence words", () => { const t = EVALS[0].text, f = parse(t); for (const k of ["leg_pain", "signed"]) expect(outputProblems({ ...f, evidence: f.evidence.filter((e) => e.field !== k) }, t)).toContain("a fact has no evidence words"); });
   it("a status question is answered from the record", () => { const s = freshState(), t = "What is the status of BMA-20384?"; const a = assess(s, parse(t), { kind: "patient", record: recordFor(s, t) }); expect(a.reason).toContain("BMA-20384 was sent Tue Jan 5, 10:00 AM and is pending. Decision due Tue Jan 12, 10:00 AM"); expect(assess(s, parse("Any update?"), { kind: "patient" }).reason).toMatch(/No request on file/); });
+  it("a letter written as if from the payer is not used", () => { const n = ["reference", "dates"]; expect(usableDraft("Dear {patient}, we received request {reference}. Please provide the therapy notes for {dates} before {deadline}.", n)).toBe(false); expect(usableDraft("Dear {reference}, the notes for {patient} are attached, {dates}. [Medical Practice]", n)).toBe(false); expect(usableDraft("About {patient}, request {reference}: the therapy notes are attached and cover {dates}.", n)).toBe(true); });
   it("redaction", () => { const t = redact("Walter Jennings, member ID A12345, call 713-555-0142. " + WALTER_NOTE + " BMA-20391", ["Walter Jennings"]); for (const x of ["Walter", "Jennings", "12345", "0142", "Raman", "67M", "20391"]) expect(t).not.toContain(x); expect(t).toContain("10/19 to 12/14"); });
   it("retention", () => { const s = freshState(); s.now += 200 * 86400000; s.requests.forEach((r) => { if (r.patient_id === "walter") r.decided_at = DEMO_NOW; }); const kept = purge(s).messages.map((m) => m.id); expect(kept).not.toContain("msg-rosa"); expect(kept).toContain("msg-omar"); });
   it("old therapy outside six months does not count", () => expect(criteria(parse("PT 1/5/2026 to 3/5/2026"), policy(freshState()), DEMO_NOW)[0].status).toBe("not_met"));
